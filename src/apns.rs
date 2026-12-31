@@ -17,6 +17,8 @@ use tokio::sync::Mutex;
 const TOKEN_REUSE: Duration = Duration::from_secs(40 * 60);
 /// The key the app looks the placeholder up by in its strings.
 pub const PLACEHOLDER_KEY: &str = "notification.placeholder";
+/// The app's own message sound, a file in its bundle.
+const CHIME: &str = "chime.caf";
 
 pub struct Apns {
     config: ApnsConfig,
@@ -105,7 +107,7 @@ impl Apns {
                 "aps": {
                     "alert": { "loc-key": PLACEHOLDER_KEY },
                     "mutable-content": 1,
-                    "sound": "default",
+                    "sound": CHIME,
                 },
                 "aspen": aspen,
             })
