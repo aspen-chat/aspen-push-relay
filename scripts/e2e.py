@@ -262,6 +262,7 @@ def run(relay: str, apple_key, google_key) -> None:
     expect(payload["aps"]["mutable-content"] == 1
            and payload["aps"]["alert"] == {"loc-key": "notification.placeholder"},
            "with a placeholder the notification service extension replaces")
+    expect(payload["aps"]["sound"] == "chime.caf", "with the app's own sound")
     expect(payload["aspen"] == {"s": subscription["subscription"], "c": b64(ciphertext)},
            "carrying the subscription's id and the ciphertext, untouched")
     token = headers["authorization"].removeprefix("bearer ").removeprefix("Bearer ")
